@@ -1,137 +1,47 @@
-Password Strength Analyzer (C Project)
+# Password Strength Analyzer
 
-A lightweight yet powerful Password Strength Analyzer written in C for academic projects.
-It evaluates passwords using multiple security criteria, calculates entropy, detects patterns, and estimates how long a modern attacker would take to crack the password.
+A lightweight yet powerful Password Strength Analyzer written in C for academic projects. It evaluates passwords using multiple security criteria, calculates entropy, detects patterns, and estimates how long a modern attacker would take to crack the password.
 
-This project demonstrates real-world cybersecurity concepts while using core C topics like functions, arrays, character handling, and mathematical operations.
+This project demonstrates real-world cybersecurity concepts while using core C topics like functions, arrays, character handling, file handling, and mathematical operations.
 
-🚀 Features
-✓ Length evaluation
+## Features
 
-Checks how long the password is and how that impacts strength.
+* **Length Evaluation**: Checks how long the password is and how that impacts strength.
+* **Character Type Analysis**: Detects whether the password contains uppercase letters, lowercase letters, numbers, and special characters.
+* **Entropy Calculation**: Measures password randomness using `entropy = length × log2(character_set_size)`.
+* **Estimated Crack Time**: Based on entropy, assuming an attacker can brute-force 1,000,000,000 guesses per second.
+* **Common Password Detection**: Compares input against a list of most commonly used passwords (`common.txt`).
+* **Repetition/Pattern Detection**: Looks for repeated sequences that weaken the password.
+* **Final Rating**: Labels the password as WEAK, MEDIUM, or STRONG.
 
-✓ Character type analysis
+## File Structure
 
-Detects whether the password contains:
-
-Uppercase letters
-
-Lowercase letters
-
-Numbers
-
-Special characters
-
-✓ Entropy calculation
-
-Uses the formula:
-
-entropy = length × log2(character_set_size)
-
-
-Shows how unpredictable the password is in bits.
-
-✓ Estimated Crack Time (NEW)
-
-Based on entropy and assuming an attacker can brute-force:
-
-1,000,000,000 guesses per second
-
-
-The program outputs an approximate cracking time in:
-
-seconds
-
-minutes
-
-hours
-
-days
-
-years
-
-centuries
-
-or “millions of years”
-
-✓ Common password detection
-
-Compares the input against a list of the most commonly used (and commonly hacked) passwords.
-
-✓ Repetition/pattern detection
-
-Looks for repeated sequences that weaken the password.
-
-✓ Final rating
-
-Labels the password as:
-
-WEAK
-
-MEDIUM
-
-STRONG
-
-📂 File Structure
+```
 PasswordChecker/
 │
-├── main.c          # The complete program
-├── README.md       # Documentation
-└── common.txt      # (Optional) Extra common-password list for expansion
+├── main.c        # The main program
+├── file.h        # Header file with function declarations
+├── common.txt    # List of common passwords
+└── README.md     # Documentation
+```
 
-🛠️ How It Works
-1. User enters a password
+## How It Works
 
-The program reads a string from input.
+1. **User Input**: The program prompts the user to enter a password.
+2. **Analysis Functions**: Each function analyzes the password:
 
-2. All checks run
+   * Character types
+   * Length
+   * Common password match
+   * Pattern recognition
+   * Entropy calculation
+   * Estimated crack time
+3. **Report Generation**: Prints a detailed report showing the analysis results and final verdict.
 
-Each function independently analyzes the password:
+## Example Output
 
-Character types
-
-Length
-
-Common password match
-
-Pattern recognition
-
-Entropy
-
-Estimated brute-force crack time
-
-3. Password strength result
-
-The program prints a detailed report showing what was detected and why the password is rated the way it is.
-
-🧮 Entropy Explained
-
-Entropy is a measure of password randomness.
-Higher entropy means more possible combinations and a harder password to brute-force.
-
-Example:
-
-40 bits: crackable in hours
-
-60 bits: years
-
-80+ bits: practically uncrackable
-
-This project calculates entropy using the size of the character set actually used in the password.
-
-⏱️ Estimated Crack Time Explained
-
-After computing entropy, crack time is estimated by:
-
-Total combinations = 2^entropy
-Time = combinations / guesses_per_second
-
-
-This is then converted to human-friendly units.
-
-🧪 Sample Output
+```
 === PASSWORD ANALYSIS REPORT ===
-
 • Length: 10
 • Uppercase: Yes
 • Lowercase: Yes
@@ -141,22 +51,28 @@ This is then converted to human-friendly units.
 • Estimated Crack Time: 128.51 years
 • Common Password Check: OK
 • Repetition Pattern: None
-
 ----------------------------------
 Final Verdict: STRONG
+```
 
-📌 Requirements
+## Requirements
 
-C compiler (gcc, clang, etc.)
+* C compiler (gcc, clang, etc.)
+* Standard C libraries: `stdio.h`, `string.h`, `ctype.h`, `math.h`, `stdlib.h`
+* No external dependencies
 
-Standard C libraries:
+## Compilation and Execution
 
-stdio.h
+```bash
+gcc main.c -o checker -lm
+./checker
+```
 
-string.h
+## Notes
 
-ctype.h
+* The program uses `file.h` to organize function declarations for cleaner code.
+* `common.txt` must be in the same folder as the program.
 
-math.h
+## License
 
-No external dependencies.
+This project is for academic purposes only.
